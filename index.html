@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Proposal</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Poppins', sans-serif;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 35px;
+        border-radius: 22px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        position: relative;
+        width: 350px;
+    }
+
+    h1 {
+        font-size: 26px;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .girl {
+        width: 180px;
+        margin-bottom: 15px;
+        animation: drama 2s infinite ease-in-out;
+    }
+
+    @keyframes drama {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0); }
+    }
+
+    button {
+        padding: 12px 28px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+    }
+
+    #yes {
+        background: #ff4d6d;
+        color: white;
+        margin-right: 10px;
+    }
+
+    #no {
+        background: #ccc;
+        position: absolute;
+    }
+
+    #result {
+        font-size: 38px;
+        color: #ff4d6d;
+        display: none;
+        font-weight: bold;
+    }
+
+    .heart {
+        position: fixed;
+        color: #ff4d6d;
+        font-size: 20px;
+        animation: float 4s linear infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-800px); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+    <img class="girl" src="https://i.imgur.com/3ZQ3ZQZ.png" alt="cute dramatic girl">
+    <h1>Will you be my Valentine, Zain? 💘</h1>
+    <button id="yes">YES ❤️</button>
+    <button id="no">NO 🙄</button>
+    <div id="result">tere mūnchē lul 😆</div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const card = document.getElementById("card");
+    const result = document.getElementById("result");
+
+    noBtn.addEventListener("mouseover", moveNo);
+    noBtn.addEventListener("click", moveNo);
+
+    function moveNo() {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    yesBtn.addEventListener("click", () => {
+        card.innerHTML = "";
+        result.style.display = "block";
+        card.appendChild(result);
+    });
+
+    // floating hearts
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = "100%";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+    }, 300);
+</script>
+
+</body>
+</html>
